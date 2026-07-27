@@ -10,11 +10,31 @@ function routes(app, siteroot) {
             return res.sendStatus(400);
         }
 
+        const customers = [
+            {
+                email: "abc@com.au",
+                password: "123"
+            },
+            {
+                email: "def@com.au",
+                password: "456"
+            },
+            {
+                email: "hotdogs@email.com",
+                password: "12345"
+            }
+        ];
+
         let customer = {};
         customer.message = "";
         customer.valid = false;
 
-        if (req.body.email == "abc@com.au" && req.body.password == "123") {
+        const foundCustomer = customers.find(c =>
+            c.email === req.body.email &&
+            c.password === req.body.password
+        );
+
+        if (foundCustomer) {
             customer.valid = true;
             customer.message = "Successful Login" ;       
         }else{

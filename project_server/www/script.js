@@ -23,6 +23,10 @@ document.getElementById("submitform").addEventListener("click", async function (
 
         if (data.valid == true) {
             showMessage(messages, "Login was successful", "success");
+
+            setTimeout(() => {
+                window.location.href = "/account.html";
+            }, 1000);
         } else {
             showMessage(messages, "Login failed: " + (data.message || "Unknown error"), "fail");
         }
